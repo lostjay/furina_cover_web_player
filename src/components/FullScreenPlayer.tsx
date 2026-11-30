@@ -3,7 +3,7 @@ import { Scrubber, formatTime } from './Scrubber'
 import { LyricsPane } from './LyricsPane'
 import { Backdrop } from './Backdrop'
 import {
-  PlayIcon, PauseIcon, NextIcon, PrevIcon, ShuffleIcon, RepeatIcon, ChevronDownIcon,
+  PlayIcon, PauseIcon, NextIcon, PrevIcon, ShuffleIcon, RepeatIcon, RepeatOneIcon, ChevronDownIcon,
   LyricsIcon,
 } from './icons'
 import { repeatLabel } from '../i18n/labels'
@@ -121,8 +121,9 @@ export function FullScreenPlayer({ onClose, lyricsVisible, onToggleLyrics }: Pro
                 onClick={() => dispatch({ type: 'cycleRepeat' })}
                 aria-pressed={state.repeat !== 'off'}
                 aria-label={repeatLabel(state.repeat)}
+                title={repeatLabel(state.repeat)}
               >
-                <RepeatIcon size={18} />
+                {state.repeat === 'one' ? <RepeatOneIcon size={18} /> : <RepeatIcon size={18} />}
               </button>
             </div>
           </div>

@@ -192,6 +192,14 @@ export class AudioEngine {
   }
 
   /**
+   * Repeat-one is the element's own `loop`: the browser rewinds internally,
+   * so there is no gap, no `ended` event, and no round-trip through React.
+   */
+  setLoop(loop: boolean): void {
+    this.el.loop = loop
+  }
+
+  /**
    * Put the elements in the document. A detached element plays in most
    * browsers, but some mobile engines refuse to start one.
    *

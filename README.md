@@ -192,7 +192,11 @@ Tracks with no lyrics show a quiet empty state.
 | <kbd>←</kbd> <kbd>→</kbd> | Seek ∓5s | | <kbd>N</kbd> / <kbd>P</kbd> | Next / previous |
 | <kbd>↑</kbd> <kbd>↓</kbd> | Volume | | <kbd>F</kbd> | Full-screen player |
 | <kbd>/</kbd> | Focus search | | <kbd>Esc</kbd> | Close overlay |
-| <kbd>L</kbd> | Lyrics: open the player, or toggle lyrics once it is open | | | |
+| <kbd>L</kbd> | Lyrics: open the player, or toggle lyrics once it is open | | <kbd>R</kbd> | Repeat: off → all → one |
+
+Repeat one (单曲循环) loops the current song until you skip it — Next and
+Previous still move through the queue. The chosen repeat mode is remembered
+across visits.
 
 In the queue, <kbd>Alt</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd> reorders the focused
 track (the pointer equivalent is drag and drop).

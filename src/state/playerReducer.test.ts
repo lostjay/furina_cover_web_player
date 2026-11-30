@@ -3,6 +3,7 @@ import {
   playerReducer,
   initialPlayerState,
   currentTrackId,
+  isRepeatMode,
   type PlayerState,
   type PlayerAction,
 } from './playerReducer'
@@ -133,6 +134,18 @@ describe('misc', () => {
       seen.push(s.repeat)
     }
     expect(seen).toEqual(['all', 'one', 'off'])
+  })
+
+  it('only accepts known repeat modes from storage', () => {
+    expect(['off', 'all', 'one'].every(isRepeatMode)).toBe(true)
+    expect([null, undefined, 'single', 1, {}].some(isRepeatMode)).toBe(false)
+  })
+
+  it('repeat-all over a one-track queue stays on that track and keeps playing', () => {
+    const one = playerReducer(initialPlayerState, { type: 'playQueue', order: ['a'] })
+    const s = run({ ...one, repeat: 'all' }, { type: 'next', auto: true })
+    expect(currentTrackId(s)).toBe('a')
+    expect(s.isPlaying).toBe(true)
   })
 
   it('setting volume unmutes', () => {

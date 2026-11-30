@@ -17,6 +17,7 @@ import {
   playerReducer,
   initialPlayerState,
   currentTrackId,
+  isRepeatMode,
   type PlayerAction,
   type PlayerState,
 } from './playerReducer'
@@ -63,10 +64,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [playlists, setPlaylists] = useState<Playlist[]>(() => loadPlaylists())
 
-  const [state, dispatch] = useReducer(playerReducer, initialPlayerState, (init) => ({
-    ...init,
-    volume: readJson<number>('volume', 1),
-  }))
+  const [state, dispatch] = useReducer(playerReducer, initialPlayerState, (init) => {
+    const repeat = readJson<unknown>('repeat', init.repeat)
+    return {
+      ...init,
+      volume: readJson<number>('volume', 1),
+      repeat: isRepeatMode(repeat) ? repeat : init.repeat,
+    }
+  })
 
   const track = useMemo(() => {
     const id = currentTrackId(state)
@@ -123,6 +128,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     engine.setMuted(state.muted)
   }, [engine, state.muted])
 
+  useEffect(() => {
+    engine.setLoop(state.repeat === 'one')
+    writeJson('repeat', state.repeat)
+  }, [engine, state.repeat])
+
   // Warm the next track's connection so skipping feels instant.
   useEffect(() => {
     const nextId = state.index >= 0 ? state.order[state.index + 1] : undefined
@@ -137,9 +147,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = engine.el
     const onEnded = () => {
-      // Repeat-one restarts here; the reducer only keeps `isPlaying` true.
-      dispatch({ type: 'next', auto: true })
-      engine.seek(0)
+      // Repeat-one never gets here: the element loops by itself (see setLoop).
+      const action: PlayerAction = { type: 'next', auto: true }
+      const next = playerReducer(state, action)
+      dispatch(action)
+      // Landing on the same track (repeat-all over a one-song queue) changes
+      // neither `track` nor `isPlaying`, so the effects above will not restart
+      // it — the element has to be rewound and started here.
+      if (next.isPlaying && currentTrackId(next) === currentTrackId(state)) {
+        engine.seek(0)
+        void engine.play()
+      }
     }
     const onError = () => {
       const id = currentTrackId(state)

@@ -347,6 +347,49 @@ await phone.screenshot({ path: '/tmp/shots/23-mobile-artwork.png' })
 ok('[mobile] no uncaught errors', phoneErrors.length === 0, phoneErrors.slice(0, 2).join(' | '))
 await phone.close()
 
+// --- repeat one --------------------------------------------------------
+// The reducer tests prove repeat-one *holds* the index; only a real element
+// shows the track actually restarting rather than parking at 0:00, paused,
+// while the button still says "pause".
+{
+  const rp = await browser.newPage({ viewport: { width: 1280, height: 860 } })
+  const rpErrors = []
+  rp.on('pageerror', (e) => rpErrors.push(String(e)))
+  await rp.goto(BASE + '?manifest=dev', { waitUntil: 'networkidle' })
+  await rp.waitForSelector('.track-row')
+  await rp.locator('.track-row').nth(1).click()
+  await rp.waitForTimeout(500)
+  const repeatBtn = rp.locator('.bar .transport button[aria-label^="循环播放"]')
+  for (let i = 0; i < 3 && !(await repeatBtn.getAttribute('aria-label')).includes('单曲'); i++) {
+    await repeatBtn.click()
+  }
+  ok('repeat button reaches single-track mode',
+     (await repeatBtn.getAttribute('aria-label')) === '循环播放：单曲循环')
+
+  const audio = () => rp.evaluate(() => {
+    const el = document.querySelector('audio[data-audio-engine="main"]')
+    return { t: el.currentTime, paused: el.paused, src: el.src.split('/').pop() }
+  })
+  await rp.evaluate(() => {
+    const el = document.querySelector('audio[data-audio-engine="main"]')
+    el.currentTime = el.duration - 0.4
+  })
+  await rp.waitForTimeout(1500)
+  const looped = await audio()
+  ok('repeat-one restarts the same track at its end',
+     looped.src === 'tone-b.mp3' && !looped.paused && looped.t < 2, JSON.stringify(looped))
+
+  await rp.locator('.bar button[aria-label="下一首"]').click()
+  await rp.waitForTimeout(500)
+  ok('next still skips while repeat-one is on', (await audio()).src === 'tone-c.mp3')
+
+  await rp.reload({ waitUntil: 'networkidle' })
+  ok('repeat mode survives a reload',
+     (await repeatBtn.getAttribute('aria-label')) === '循环播放：单曲循环')
+  ok('[repeat] no uncaught errors', rpErrors.length === 0, rpErrors.slice(0, 2).join(' | '))
+  await rp.close()
+}
+
 ok('no uncaught page errors', errors.length === 0, errors.slice(0, 3).join(' | '))
 
 console.log('\n' + (fail.length ? `FAILURES: ${fail.join(', ')}` : 'ALL FIXTURE CHECKS PASSED'))
