@@ -1,7 +1,7 @@
 import { usePlayer, useTime } from '../state/PlayerProvider'
 import { Scrubber, formatTime } from './Scrubber'
 import {
-  PlayIcon, PauseIcon, NextIcon, PrevIcon, ShuffleIcon, RepeatIcon,
+  PlayIcon, PauseIcon, NextIcon, PrevIcon, ShuffleIcon, RepeatIcon, RepeatOneIcon,
   QueueIcon, VolumeIcon, MuteIcon, ChevronDownIcon,
 } from './icons'
 import { repeatLabel } from '../i18n/labels'
@@ -75,8 +75,7 @@ export function NowPlayingBar({ onExpand, onToggleQueue, queueOpen }: Props) {
             aria-label={repeatLabelText}
             title={repeatLabelText}
           >
-            <RepeatIcon size={15} />
-            {state.repeat === 'one' && <span aria-hidden="true" style={{ fontSize: 9, marginLeft: -3 }}>1</span>}
+            {state.repeat === 'one' ? <RepeatOneIcon size={15} /> : <RepeatIcon size={15} />}
           </button>
         </div>
 

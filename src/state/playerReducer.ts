@@ -7,6 +7,10 @@
 
 export type RepeatMode = 'off' | 'all' | 'one'
 
+export function isRepeatMode(v: unknown): v is RepeatMode {
+  return v === 'off' || v === 'all' || v === 'one'
+}
+
 export interface PlayerState {
   /** Track ids in playback order (already shuffled when `shuffle` is on). */
   order: string[]

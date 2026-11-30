@@ -26,6 +26,25 @@ export const NextIcon = svg('M6 5.2v13.6a1 1 0 0 0 1.54.84l9.2-6.8a1 1 0 0 0 0-1
 export const PrevIcon = svg('M18 5.2v13.6a1 1 0 0 1-1.54.84l-9.2-6.8a1 1 0 0 1 0-1.68l9.2-6.8A1 1 0 0 1 18 5.2ZM3.8 4H6v16H3.8z')
 export const ShuffleIcon = svg('M16 3h5v5M21 3l-7.5 7.5M8 21H3v-5M3 21l7.5-7.5M16 21h5v-5M21 21l-6-6M3 3h5l3.5 3.5', false)
 export const RepeatIcon = svg('M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3', false)
+/** Repeat with a "1" badge — the single-track loop. */
+export function RepeatOneIcon({ size = 18 }: P) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" />
+      <path d="M10.2 10l2.3-1.9v8" strokeWidth={1.8} />
+    </svg>
+  )
+}
 export const SearchIcon = svg('M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16ZM21 21l-4.35-4.35', false)
 export const QueueIcon = svg('M3 6h13M3 12h13M3 18h9M21 8v10.5a2 2 0 1 1-1.5-1.94V8z', false)
 export const LyricsIcon = svg('M4 5h16M4 10h11M4 15h16M4 20h8', false)

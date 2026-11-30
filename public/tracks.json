@@ -34,6 +34,12 @@
           "title": "雨爱",
           "durationSec": 71,
           "audioUrl": "https://lostjay.xyz/public/music/cover/%E9%9B%A8%E7%88%B1.m4a"
+        },
+        {
+          "id": "xin-si-yan-huo",
+          "title": "心似烟火",
+          "audioUrl": "https://lostjay.xyz/public/music/cover/%E5%BF%83%E4%BC%BC%E7%83%9F%E7%81%AB.mp3",
+          "lrcUrl": "https://lostjay.xyz/public/music/cover/%E5%BF%83%E4%BC%BC%E7%83%9F%E7%81%AB.lrc"
         }
       ]
     }

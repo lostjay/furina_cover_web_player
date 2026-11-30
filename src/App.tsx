@@ -123,6 +123,7 @@ export function App() {
         case 'm': case 'M': dispatch({ type: 'toggleMute' }); break
         case 'n': case 'N': dispatch({ type: 'next' }); break
         case 'p': case 'P': dispatch({ type: 'prev' }); break
+        case 'r': case 'R': dispatch({ type: 'cycleRepeat' }); break
         case 'f': case 'F': if (track) setFullscreen((v) => !v); break
         case 'l': case 'L':
           if (!track) break
